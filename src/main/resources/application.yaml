@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: TrackerHysacam
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/trackerHysacamdb?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    username: dan
+    password: dan
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.MySQLDialect
+  servlet:
+    multipart:
+      max-file-size: 500MB
+      max-request-size: 500MB
+
+hysacam:
+  upload:
+    dir: ${user.dir}/uploads/alertes
+  yolo:
+    url: http://localhost:5001/analyze
