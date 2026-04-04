@@ -25,6 +25,12 @@ export class HysacamService {
     return this.http.post<ServerResponse>(HysacamTrackerAPI.Hysacam.Alerte.add,request);
   }
 
+  deleteAlerte(id:number):Observable<ServerResponse>{
+    return this.http.get<ServerResponse>(HysacamTrackerAPI.Hysacam.Alerte.delete+id);
+  }
+
+  
+
   //INFO
   getAllInfo():Observable<Info[]>{
     return this.http.get<Info[]>(HysacamTrackerAPI.Hysacam.Info.all);

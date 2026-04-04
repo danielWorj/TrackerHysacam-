@@ -45,6 +45,7 @@ export const HysacamTrackerAPI = {
             all : `${alerteapi}/all`,
             byId : `${alerteapi}/byId`,
             add : `${alerteapi}/add`,
+            delete : `${alerteapi}/delete/`,
         }, 
         Info:{
             all : `${infoapi}/all`,

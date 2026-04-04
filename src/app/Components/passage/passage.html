@@ -1,0 +1,256 @@
+<!-- PAGE HEADER -->
+<div class="page-header fade-up">
+  <div class="page-title-wrap">
+    <div class="page-title">🚛 Passages du Jour</div>
+    <div class="page-subtitle">{{ listPassage().length }} passages programmés</div>
+  </div>
+  <div class="page-actions">
+    <button class="btn btn-primary" (click)="showCreateModal = true">+ Programmer passage</button>
+  </div>
+</div>
+
+<!-- KPI -->
+<div class="kpi-row kpi-row-4 fade-up">
+  <div class="kpi-card">
+    <div class="kpi-label">Passages totaux</div>
+    <div class="kpi-value">{{ listPassage().length }}</div>
+    <div class="kpi-trend neutral">Aujourd'hui</div>
+    <div class="kpi-bar"><div class="kpi-bar-fill" style="width:100%"></div></div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Terminés</div>
+    <div class="kpi-value">{{ passagesTermines }}</div>
+    <div class="kpi-trend up">complétés</div>
+    <div class="kpi-bar"><div class="kpi-bar-fill" [style.width]="tauxCompletion + '%'"></div></div>
+  </div>
+  <div class="kpi-card orange">
+    <div class="kpi-label">En cours</div>
+    <div class="kpi-value">{{ passagesEnCours }}</div>
+    <div class="kpi-trend neutral">Actifs</div>
+    <div class="kpi-bar"><div class="kpi-bar-fill" style="width:25%"></div></div>
+  </div>
+  <div class="kpi-card blue">
+    <div class="kpi-label">Planifiés</div>
+    <div class="kpi-value">{{ passagesPlanifies }}</div>
+    <div class="kpi-trend neutral">À venir</div>
+    <div class="kpi-bar"><div class="kpi-bar-fill" style="width:37%"></div></div>
+  </div>
+</div>
+
+<!-- PASSAGES LAYOUT -->
+<div class="passages-layout fade-up">
+
+  <!-- LEFT: LIST -->
+  <div>
+    <div class="panel">
+      <div class="panel-header">
+        <span class="panel-title">📋 Liste des passages</span>
+        <div class="flex-row">
+          <select class="filter-select" style="font-size:10px;padding:4px 22px 4px 8px;"
+            (change)="filterPassageByQuartier($any($event.target).value)">
+            <option value="">Tous les quartiers</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- État vide -->
+      @if (listPassage().length === 0) {
+        <div style="text-align:center;padding:32px;color:var(--text-m);">
+          Aucun passage trouvé
+        </div>
+      }
+
+      <!-- Liste dynamique -->
+      @for (passage of listPassage(); track passage.id) {
+        <div class="passage-list-item"
+          [style.background]="passage.status === 'En cours' ? 'var(--green-50)' : ''">
+
+          <!-- Badge heure -->
+          <div class="passage-time-badge"
+            [style.background]="passage.status === 'Terminé' ? '' :
+                                passage.status === 'En cours' ? 'var(--green-700)' : 'var(--white)'"
+            [style.color]="passage.status === 'En cours' ? 'white' :
+                           passage.status === 'Planifié' ? 'var(--text-m)' : ''"
+            [style.border]="passage.status === 'Planifié' ? '1px dashed var(--border-l)' : ''">
+            {{ passage.datePassage | date:'HH:mm' }}
+          </div>
+
+          <div class="passage-info">
+            <div class="passage-name">Quartier #{{ passage.quartier?.id }}</div>
+            <div class="passage-detail">Période : {{ passage.periode }}</div>
+          </div>
+
+          <!-- Badge statut -->
+          <span class="badge"
+            [class.badge-gray]="passage.status === 'Terminé'"
+            [class.badge-green]="passage.status === 'En cours'"
+            [class.badge-blue]="passage.status === 'Planifié'">
+            {{ passage.status }}
+          </span>
+
+          <!-- Actions -->
+          <div style="display:flex;gap:4px;">
+            <button class="icon-btn" title="Voir" (click)="viewPassage(passage)">👁</button>
+            <button class="icon-btn danger" title="Supprimer" (click)="passageToDelete = passage.id">🗑</button>
+          </div>
+        </div>
+      }
+
+    </div>
+  </div>
+
+  <!-- RIGHT: STATS & DETAIL -->
+  <div style="display:flex;flex-direction:column;gap:14px;">
+
+    <!-- Détail passage sélectionné -->
+    @if (PassageSelected()) {
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">👁 Détail — Passage #{{ PassageSelected()!.id }}</span>
+          <button class="icon-btn" (click)="PassageSelected.set(null)">✕</button>
+        </div>
+        <div class="panel-body">
+          <div class="modal-detail-row">
+            <span class="modal-detail-label">Quartier</span>
+            <span class="modal-detail-value fw-bold">#{{ PassageSelected()!.quartier?.id }}</span>
+          </div>
+          <div class="modal-detail-row">
+            <span class="modal-detail-label">Date</span>
+            <span class="modal-detail-value">{{ PassageSelected()!.datePassage | date:'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+          <div class="modal-detail-row">
+            <span class="modal-detail-label">Période</span>
+            <span class="modal-detail-value">{{ PassageSelected()!.periode }}</span>
+          </div>
+          <div class="modal-detail-row">
+            <span class="modal-detail-label">Statut</span>
+            <span class="modal-detail-value">
+              <span class="badge"
+                [class.badge-gray]="PassageSelected()!.status === 'Terminé'"
+                [class.badge-green]="PassageSelected()!.status === 'En cours'"
+                [class.badge-blue]="PassageSelected()!.status === 'Planifié'">
+                {{ PassageSelected()!.status }}
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- Avancement du jour -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">📊 Avancement du jour</span></div>
+      <div class="panel-body">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:12px;font-weight:600;color:var(--text-h);">Taux de complétion</span>
+          <span style="font-size:18px;font-weight:800;color:var(--green-900);">{{ tauxCompletion }}%</span>
+        </div>
+        <div class="passage-progress" style="height:8px;">
+          <div class="passage-progress-bar" [style.width]="tauxCompletion + '%'"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;text-align:center;">
+          <div>
+            <div style="font-size:20px;font-weight:800;color:var(--text-h)">{{ passagesTermines }}</div>
+            <div style="font-size:10px;color:var(--text-m)">Terminés</div>
+          </div>
+          <div>
+            <div style="font-size:20px;font-weight:800;color:var(--green-700)">{{ passagesEnCours }}</div>
+            <div style="font-size:10px;color:var(--text-m)">En cours</div>
+          </div>
+          <div>
+            <div style="font-size:20px;font-weight:800;color:var(--blue-txt)">{{ passagesPlanifies }}</div>
+            <div style="font-size:10px;color:var(--text-m)">Planifiés</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vue semaine (statique) -->
+    <div class="panel">
+      <div class="panel-header"><span class="panel-title">📅 Vue semaine</span></div>
+      <div class="panel-body">
+        <div class="week-grid">
+          <div class="week-day"><div class="week-label">LUN</div><div class="week-cell past">6</div></div>
+          <div class="week-day"><div class="week-label">MAR</div><div class="week-cell past">8</div></div>
+          <div class="week-day"><div class="week-label">MER</div><div class="week-cell past">7</div></div>
+          <div class="week-day"><div class="week-label">JEU</div><div class="week-cell past">9</div></div>
+          <div class="week-day"><div class="week-label">VEN</div><div class="week-cell past">8</div></div>
+          <div class="week-day"><div class="week-label">SAM</div><div class="week-cell today">{{ listPassage().length }}</div></div>
+          <div class="week-day"><div class="week-label">DIM</div><div class="week-cell future">—</div></div>
+        </div>
+        <div style="font-size:10px;color:var(--text-m);margin-top:10px;text-align:center;">Semaine du 30 Mars — 05 Avril 2026</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== MODAL CRÉER ===== -->
+@if (showCreateModal) {
+  <div class="modal fade show" style="display:block;" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">+ Programmer un Passage</h5>
+          <button type="button" class="btn-close" (click)="showCreateModal = false"></button>
+        </div>
+        <div class="modal-body" [formGroup]="passageFb">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Date de passage</label>
+              <input class="form-control" type="datetime-local" formControlName="datePassage" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Quartier (ID)</label>
+              <input class="form-control" type="number" placeholder="ex: 3" formControlName="quartier" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Période</label>
+              <input class="form-control" type="text" placeholder="ex: Matin, Après-midi..." formControlName="periode" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Statut initial</label>
+              <select class="form-control" formControlName="status">
+                <option value="Planifié">Planifié</option>
+                <option value="En cours">En cours</option>
+                <option value="Terminé">Terminé</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" (click)="showCreateModal = false">Annuler</button>
+          <button class="btn btn-primary" (click)="createPassage(); showCreateModal = false">✅ Programmer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop fade show"></div>
+}
+
+<!-- ===== MODAL SUPPRIMER ===== -->
+@if (passageToDelete !== null) {
+  <div class="modal fade show" style="display:block;" tabindex="-1">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <div class="modal-header" style="background:var(--red-txt);">
+          <h5 class="modal-title">Supprimer le passage</h5>
+          <button type="button" class="btn-close" (click)="passageToDelete = null"></button>
+        </div>
+        <div class="modal-body text-center" style="padding:28px 20px;">
+          <div class="modal-confirm-icon"><div class="icon-circle">🗑</div></div>
+          <p style="font-size:13px;margin-top:12px;">
+            Supprimer le passage <strong>#{{ passageToDelete }}</strong> ? Cette action est irréversible.
+          </p>
+        </div>
+        <div class="modal-footer" style="justify-content:center;">
+          <button class="btn btn-outline" (click)="passageToDelete = null">Annuler</button>
+          <button class="btn btn-danger" (click)="confirmDelete()">🗑 Supprimer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop fade show"></div>
+}
