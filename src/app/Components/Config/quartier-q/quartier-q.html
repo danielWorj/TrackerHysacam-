@@ -1,0 +1,159 @@
+<div class="tab-pane fade" id="tab-quartiers">
+      <div class="hy-panel">
+        <div class="hy-panel-header">
+          <span class="hy-panel-title">Quartiers</span>
+          <button class="hy-btn hy-btn-primary" onclick="openModal('modal-quartier')">＋ Ajouter quartier</button>
+        </div>
+        <div class="hy-toolbar">
+          <div class="hy-search">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Rechercher un quartier…">
+          </div>
+          <select class="hy-select">
+            <option>Toutes les villes</option>
+            <option>Douala</option>
+            <option>Yaoundé</option>
+          </select>
+          <select class="hy-select">
+            <option>Tous statuts</option>
+            <option>Actif</option>
+            <option>Inactif</option>
+          </select>
+        </div>
+        <div class="hy-table-wrap">
+          <table class="hy-table">
+            <thead>
+              <tr>
+                <th>Nom</th>
+                <th>Ville</th>
+                <th>Code</th>
+                <th>Poubelles</th>
+                <th>Passages/sem</th>
+                <th>Alertes actives</th>
+                <th>Statut</th>
+                <th style="width:90px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Akwa</strong></td>
+                <td>Douala</td>
+                <td><span class="hy-badge badge-medium">DLA-01</span></td>
+                <td>128</td>
+                <td>3×</td>
+                <td><span class="hy-badge badge-critical">4</span></td>
+                <td><span class="hy-badge badge-active">Actif</span></td>
+                <td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-quartier')">✏️</span><span class="hy-action-btn del">🗑</span></div></td>
+              </tr>
+              <tr>
+                <td><strong>Bassa</strong></td>
+                <td>Douala</td>
+                <td><span class="hy-badge badge-medium">DLA-02</span></td>
+                <td>210</td>
+                <td>2×</td>
+                <td><span class="hy-badge badge-high">2</span></td>
+                <td><span class="hy-badge badge-active">Actif</span></td>
+                <td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-quartier')">✏️</span><span class="hy-action-btn del">🗑</span></div></td>
+              </tr>
+              <tr>
+                <td><strong>Deido</strong></td>
+                <td>Douala</td>
+                <td><span class="hy-badge badge-medium">DLA-03</span></td>
+                <td>98</td>
+                <td>2×</td>
+                <td><span class="hy-badge badge-high">1</span></td>
+                <td><span class="hy-badge badge-active">Actif</span></td>
+                <td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-quartier')">✏️</span><span class="hy-action-btn del">🗑</span></div></td>
+              </tr>
+              <tr>
+                <td><strong>Bonanjo</strong></td>
+                <td>Douala</td>
+                <td><span class="hy-badge badge-medium">DLA-04</span></td>
+                <td>72</td>
+                <td>3×</td>
+                <td><span class="hy-badge badge-low">0</span></td>
+                <td><span class="hy-badge badge-active">Actif</span></td>
+                <td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-quartier')">✏️</span><span class="hy-action-btn del">🗑</span></div></td>
+              </tr>
+              <tr>
+                <td><strong>Bonapriso</strong></td>
+                <td>Douala</td>
+                <td><span class="hy-badge badge-medium">DLA-05</span></td>
+                <td>54</td>
+                <td>2×</td>
+                <td><span class="hy-badge badge-low">0</span></td>
+                <td><span class="hy-badge badge-active">Actif</span></td>
+                <td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-quartier')">✏️</span><span class="hy-action-btn del">🗑</span></div></td>
+              </tr>
+              <tr>
+                <td><strong>Makepe</strong></td>
+                <td>Douala</td>
+                <td><span class="hy-badge badge-medium">DLA-06</span></td>
+                <td>88</td>
+                <td>2×</td>
+                <td><span class="hy-badge badge-low">0</span></td>
+                <td><span class="hy-badge badge-inactive">Inactif</span></td>
+                <td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-quartier')">✏️</span><span class="hy-action-btn del">🗑</span></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="hy-pagination">
+          <span>Affichage 1–6 sur 24 quartiers</span>
+          <div class="pages">
+            <div class="page-btn">‹</div>
+            <div class="page-btn active">1</div>
+            <div class="page-btn">2</div>
+            <div class="page-btn">3</div>
+            <div class="page-btn">4</div>
+            <div class="page-btn">›</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+
+    <div class="hy-modal-backdrop" id="modal-quartier" style="display:none;" onclick="closeModal(event,'modal-quartier')">
+  <div class="hy-modal" onclick="event.stopPropagation()" style="max-width:480px;">
+    <div class="hy-modal-header">
+      <span class="hy-modal-title">🏘 Quartier</span>
+      <button class="hy-modal-close" onclick="closeModal(null,'modal-quartier')">✕</button>
+    </div>
+    <div class="hy-modal-body">
+      <div class="hy-form-row">
+        <div class="hy-form-group">
+          <label class="hy-label">Nom du quartier</label>
+          <input class="hy-input" type="text" placeholder="Ex: Akwa">
+        </div>
+        <div class="hy-form-group">
+          <label class="hy-label">Ville</label>
+          <select class="hy-select-full"><option>Douala</option><option>Yaoundé</option></select>
+        </div>
+      </div>
+      <div class="hy-form-row">
+        <div class="hy-form-group">
+          <label class="hy-label">Code quartier</label>
+          <input class="hy-input" type="text" placeholder="Ex: DLA-01">
+        </div>
+        <div class="hy-form-group">
+          <label class="hy-label">Fréquence passages/sem</label>
+          <select class="hy-select-full"><option>1×</option><option>2×</option><option>3×</option><option>Quotidien</option></select>
+        </div>
+      </div>
+      <div class="hy-form-group">
+        <label class="hy-label">Description / Notes</label>
+        <textarea class="hy-textarea" placeholder="Particularités du quartier…"></textarea>
+      </div>
+      <div class="hy-form-group">
+        <label class="hy-label">Statut</label>
+        <select class="hy-select-full"><option>Actif</option><option>Inactif</option></select>
+      </div>
+    </div>
+    <div class="hy-modal-footer">
+      <button class="hy-btn hy-btn-ghost" onclick="closeModal(null,'modal-quartier')">Annuler</button>
+      <button class="hy-btn hy-btn-primary">✔ Enregistrer</button>
+    </div>
+  </div>
+</div>

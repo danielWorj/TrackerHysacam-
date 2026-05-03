@@ -1,0 +1,156 @@
+<div class="tab-pane fade show active" id="tab-villes">
+      <div class="hy-split" style="gap:16px;align-items:start;">
+
+        <!-- Table villes -->
+        <div class="hy-panel">
+          <div class="hy-panel-header">
+            <span class="hy-panel-title">Villes configurées</span>
+            <button class="hy-btn hy-btn-primary" onclick="openModal('modal-ville')">＋ Ajouter ville</button>
+          </div>
+          <div class="hy-toolbar">
+            <div class="hy-search">
+              <span class="search-icon">🔍</span>
+              <input type="text" placeholder="Rechercher une ville…">
+            </div>
+            <select class="hy-select">
+              <option>Tous pays</option>
+              <option>Cameroun</option>
+              <option>Côte d'Ivoire</option>
+            </select>
+          </div>
+          <div class="hy-table-wrap">
+            <table class="hy-table">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>Ville</th>
+                  <th>Pays</th>
+                  <th>Quartiers</th>
+                  <th>Poubelles</th>
+                  <th>Camions</th>
+                  <th>Statut</th>
+                  <th style="width:90px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="city-flag">🏙</div></td>
+                  <td><strong>Douala</strong><br><span style="font-size:10px;color:var(--text-muted);">Région Littoral</span></td>
+                  <td>Cameroun</td>
+                  <td><span class="hy-badge badge-active">24</span></td>
+                  <td>1 240</td>
+                  <td>14</td>
+                  <td><span class="hy-badge badge-active">Active</span></td>
+                  <td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-ville')">✏️</span><span class="hy-action-btn del">🗑</span></div></td>
+                </tr>
+                <tr>
+                  <td><div class="city-flag">🌆</div></td>
+                  <td><strong>Yaoundé</strong><br><span style="font-size:10px;color:var(--text-muted);">Centre</span></td>
+                  <td>Cameroun</td>
+                  <td><span class="hy-badge badge-active">18</span></td>
+                  <td>980</td>
+                  <td>10</td>
+                  <td><span class="hy-badge badge-active">Active</span></td>
+                  <td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-ville')">✏️</span><span class="hy-action-btn del">🗑</span></div></td>
+                </tr>
+                <tr>
+                  <td><div class="city-flag">🏘</div></td>
+                  <td><strong>Bafoussam</strong><br><span style="font-size:10px;color:var(--text-muted);">Ouest</span></td>
+                  <td>Cameroun</td>
+                  <td><span class="hy-badge badge-medium">8</span></td>
+                  <td>340</td>
+                  <td>4</td>
+                  <td><span class="hy-badge badge-inactive">Inactive</span></td>
+                  <td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-ville')">✏️</span><span class="hy-action-btn del">🗑</span></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="hy-pagination"><span>3 villes</span></div>
+        </div>
+
+        <!-- Détail ville -->
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="hy-panel">
+            <div class="hy-panel-header">
+              <span class="hy-panel-title">🏙 Douala — Détail</span>
+              <button class="hy-btn hy-btn-outline hy-btn-sm" onclick="openModal('modal-ville')">✏ Modifier</button>
+            </div>
+            <div class="hy-panel-body">
+              <div class="hy-map-mini mb-3">
+                <div class="hy-map-mini-grid">
+                  <script>for(let i=0;i<60;i++)document.write('<div></div>');</script>
+                </div>
+                <div class="hy-map-badge">Douala</div>
+                <div class="hy-map-dot map-dot-c" style="top:60px;left:80px;"><div class="hy-map-dot-inner"></div></div>
+                <div class="hy-map-dot map-dot-l" style="top:90px;left:160px;"><div class="hy-map-dot-inner"></div></div>
+                <div class="hy-map-dot map-dot-h" style="top:40px;left:130px;"><div class="hy-map-dot-inner"></div></div>
+              </div>
+              <div class="config-stat-grid">
+                <div class="config-stat"><div class="config-stat-val">24</div><div class="config-stat-lab">Quartiers</div></div>
+                <div class="config-stat"><div class="config-stat-val">1240</div><div class="config-stat-lab">Poubelles</div></div>
+                <div class="config-stat"><div class="config-stat-val">14</div><div class="config-stat-lab">Camions</div></div>
+              </div>
+              <div style="font-size:12px;color:var(--text-muted);line-height:1.7;">
+                <div class="d-flex justify-content-between py-1 border-bottom"><span>Pays</span><strong>Cameroun</strong></div>
+                <div class="d-flex justify-content-between py-1 border-bottom"><span>Région</span><strong>Littoral</strong></div>
+                <div class="d-flex justify-content-between py-1 border-bottom"><span>Coord. GPS</span><strong>4.05°N · 9.72°E</strong></div>
+                <div class="d-flex justify-content-between py-1"><span>Statut</span><span class="hy-badge badge-active">Active</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end split villes -->
+    </div>
+
+
+
+    <div class="hy-modal-backdrop" id="modal-ville" style="display:none;" onclick="closeModal(event,'modal-ville')">
+  <div class="hy-modal" onclick="event.stopPropagation()" style="max-width:480px;">
+    <div class="hy-modal-header">
+      <span class="hy-modal-title">🌆 Ville</span>
+      <button class="hy-modal-close" onclick="closeModal(null,'modal-ville')">✕</button>
+    </div>
+    <div class="hy-modal-body">
+      <div class="hy-form-row">
+        <div class="hy-form-group">
+          <label class="hy-label">Nom de la ville</label>
+          <input class="hy-input" type="text" placeholder="Ex: Douala">
+        </div>
+        <div class="hy-form-group">
+          <label class="hy-label">Pays</label>
+          <select class="hy-select-full"><option>Cameroun</option><option>Côte d'Ivoire</option></select>
+        </div>
+      </div>
+      <div class="hy-form-row">
+        <div class="hy-form-group">
+          <label class="hy-label">Région</label>
+          <input class="hy-input" type="text" placeholder="Ex: Littoral">
+        </div>
+        <div class="hy-form-group">
+          <label class="hy-label">Code ville</label>
+          <input class="hy-input" type="text" placeholder="Ex: DLA">
+        </div>
+      </div>
+      <div class="hy-form-row">
+        <div class="hy-form-group">
+          <label class="hy-label">Latitude GPS</label>
+          <input class="hy-input" type="text" placeholder="4.0511">
+        </div>
+        <div class="hy-form-group">
+          <label class="hy-label">Longitude GPS</label>
+          <input class="hy-input" type="text" placeholder="9.7085">
+        </div>
+      </div>
+      <div class="hy-form-group">
+        <label class="hy-label">Statut</label>
+        <select class="hy-select-full"><option>Active</option><option>Inactive</option></select>
+      </div>
+    </div>
+    <div class="hy-modal-footer">
+      <button class="hy-btn hy-btn-ghost" onclick="closeModal(null,'modal-ville')">Annuler</button>
+      <button class="hy-btn hy-btn-primary">✔ Enregistrer</button>
+    </div>
+  </div>
+</div>

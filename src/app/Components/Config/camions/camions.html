@@ -1,0 +1,75 @@
+   <div class="tab-pane fade" id="tab-camions">
+      <div class="hy-panel">
+        <div class="hy-panel-header">
+          <span class="hy-panel-title">Camions de collecte</span>
+          <button class="hy-btn hy-btn-primary" onclick="openModal('modal-camion')">＋ Ajouter camion</button>
+        </div>
+        <div class="hy-toolbar">
+          <div class="hy-search"><span class="search-icon">🔍</span><input type="text" placeholder="Immatriculation, ID…"></div>
+          <select class="hy-select"><option>Tous statuts</option><option>En service</option><option>Stand-by</option><option>Maintenance</option></select>
+        </div>
+        <div class="hy-table-wrap">
+          <table class="hy-table">
+            <thead>
+              <tr><th>ID</th><th>Immatriculation</th><th>Modèle</th><th>Capacité</th><th>Agent</th><th>GPS</th><th>Statut</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>CAM-001</strong></td><td>LT-2341-A</td><td>Mercedes Actros</td><td>12 m³</td><td>Jean A.</td><td><span class="hy-badge badge-active">Actif</span></td><td><span class="hy-badge badge-progress">Retard</span></td><td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-camion')">✏️</span><span class="hy-action-btn del">🗑</span></div></td></tr>
+              <tr><td><strong>CAM-003</strong></td><td>LT-4478-B</td><td>Iveco Daily</td><td>8 m³</td><td>Sylvie T.</td><td><span class="hy-badge badge-active">Actif</span></td><td><span class="hy-badge badge-active">En tournée</span></td><td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-camion')">✏️</span><span class="hy-action-btn del">🗑</span></div></td></tr>
+              <tr><td><strong>CAM-004</strong></td><td>LT-5512-C</td><td>MAN TGS</td><td>15 m³</td><td>Ibrahim D.</td><td><span class="hy-badge badge-active">Actif</span></td><td><span class="hy-badge badge-done">Libre</span></td><td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-camion')">✏️</span><span class="hy-action-btn del">🗑</span></div></td></tr>
+              <tr><td><strong>CAM-007</strong></td><td>LT-6620-D</td><td>Renault Master</td><td>6 m³</td><td>Marie N.</td><td><span class="hy-badge badge-active">Actif</span></td><td><span class="hy-badge badge-done">Libre</span></td><td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-camion')">✏️</span><span class="hy-action-btn del">🗑</span></div></td></tr>
+              <tr><td><strong>CAM-009</strong></td><td>LT-7831-E</td><td>Mitsubishi Canter</td><td>5 m³</td><td>—</td><td><span class="hy-badge badge-critical">Alerte</span></td><td><span class="hy-badge badge-planned">Affecté 10h</span></td><td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-camion')">✏️</span><span class="hy-action-btn del">🗑</span></div></td></tr>
+              <tr><td><strong>CAM-012</strong></td><td>LT-9002-F</td><td>MAN TGM</td><td>10 m³</td><td>Pierre K.</td><td><span class="hy-badge badge-active">Actif</span></td><td><span class="hy-badge badge-active">En tournée</span></td><td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-camion')">✏️</span><span class="hy-action-btn del">🗑</span></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="hy-pagination"><span>6 camions affichés</span></div>
+      </div>
+    </div>
+
+
+
+<div class="hy-modal-backdrop" id="modal-camion" style="display:none;" onclick="closeModal(event,'modal-camion')">
+  <div class="hy-modal" onclick="event.stopPropagation()" style="max-width:480px;">
+    <div class="hy-modal-header">
+      <span class="hy-modal-title">🚛 Camion</span>
+      <button class="hy-modal-close" onclick="closeModal(null,'modal-camion')">✕</button>
+    </div>
+    <div class="hy-modal-body">
+      <div class="hy-form-row">
+        <div class="hy-form-group">
+          <label class="hy-label">Identifiant</label>
+          <input class="hy-input" type="text" placeholder="Ex: CAM-015">
+        </div>
+        <div class="hy-form-group">
+          <label class="hy-label">Immatriculation</label>
+          <input class="hy-input" type="text" placeholder="LT-XXXX-A">
+        </div>
+      </div>
+      <div class="hy-form-row">
+        <div class="hy-form-group">
+          <label class="hy-label">Modèle</label>
+          <input class="hy-input" type="text" placeholder="Mercedes Actros">
+        </div>
+        <div class="hy-form-group">
+          <label class="hy-label">Capacité (m³)</label>
+          <input class="hy-input" type="number" placeholder="12">
+        </div>
+      </div>
+      <div class="hy-form-row">
+        <div class="hy-form-group">
+          <label class="hy-label">IMEI GPS</label>
+          <input class="hy-input" type="text" placeholder="357894128374621">
+        </div>
+        <div class="hy-form-group">
+          <label class="hy-label">Statut</label>
+          <select class="hy-select-full"><option>Stand-by</option><option>En service</option><option>Maintenance</option></select>
+        </div>
+      </div>
+    </div>
+    <div class="hy-modal-footer">
+      <button class="hy-btn hy-btn-ghost" onclick="closeModal(null,'modal-camion')">Annuler</button>
+      <button class="hy-btn hy-btn-primary">✔ Enregistrer</button>
+    </div>
+  </div>
+</div>

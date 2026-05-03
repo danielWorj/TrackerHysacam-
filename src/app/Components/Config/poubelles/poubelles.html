@@ -1,0 +1,326 @@
+
+ <!-- ============ TAB POUBELLES ============ -->
+    <div class="tab-pane fade" id="tab-poubelles">
+
+      <!-- KPI poubelles -->
+      <div class="hy-kpi-row">
+        <div class="hy-kpi">
+          <div class="hy-kpi-label">Total poubelles</div>
+          <div class="hy-kpi-value">1 240</div>
+          <div class="hy-kpi-trend">Douala</div>
+        </div>
+        <div class="hy-kpi red">
+          <div class="hy-kpi-label">Pleines (>80%)</div>
+          <div class="hy-kpi-value">87</div>
+          <div class="hy-kpi-trend down">Collecte urgente</div>
+        </div>
+        <div class="hy-kpi amber">
+          <div class="hy-kpi-label">Semi-pleines</div>
+          <div class="hy-kpi-value">312</div>
+          <div class="hy-kpi-trend">40–80%</div>
+        </div>
+        <div class="hy-kpi">
+          <div class="hy-kpi-label">Libres</div>
+          <div class="hy-kpi-value">841</div>
+          <div class="hy-kpi-trend">Bon état</div>
+        </div>
+        <div class="hy-kpi blue">
+          <div class="hy-kpi-label">Maintenance</div>
+          <div class="hy-kpi-value">14</div>
+          <div class="hy-kpi-trend">Hors service</div>
+        </div>
+      </div>
+
+      <div class="hy-panel">
+        <div class="hy-panel-header">
+          <span class="hy-panel-title">Liste des poubelles</span>
+          <button class="hy-btn hy-btn-primary" onclick="openModal('modal-poubelle')">＋ Ajouter poubelle</button>
+        </div>
+        <div class="hy-toolbar">
+          <div class="hy-search">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="ID, adresse…">
+          </div>
+          <select class="hy-select">
+            <option>Tous quartiers</option>
+            <option>Akwa</option>
+            <option>Bassa</option>
+            <option>Deido</option>
+          </select>
+          <select class="hy-select">
+            <option>Tous niveaux</option>
+            <option>Pleine &gt;80%</option>
+            <option>Semi-pleine</option>
+            <option>Libre</option>
+            <option>Maintenance</option>
+          </select>
+          <div class="ms-auto d-flex gap-2">
+            <button class="hy-btn hy-btn-ghost hy-btn-sm" id="btn-grid" onclick="setView('grid')">⊞ Grille</button>
+            <button class="hy-btn hy-btn-ghost hy-btn-sm" id="btn-list" onclick="setView('list')">☰ Liste</button>
+          </div>
+        </div>
+
+        <!-- GRID VIEW -->
+        <div id="view-grid" style="padding:16px;">
+          <div class="poubelle-grid">
+            <div class="poubelle-card">
+              <div class="d-flex gap-2 align-items-center">
+                <div class="poubelle-icon-wrap">🗑</div>
+                <div>
+                  <div style="font-size:12px;font-weight:700;">POU-0012</div>
+                  <div style="font-size:10px;color:var(--text-muted);">Akwa · Sandaga</div>
+                </div>
+                <span class="hy-badge badge-critical ms-auto">93%</span>
+              </div>
+              <div class="fill-bar-wrap">
+                <div class="fill-label"><span>Remplissage</span><span>93%</span></div>
+                <div class="hy-progress"><div class="hy-progress-fill red" style="width:93%"></div></div>
+              </div>
+              <div style="font-size:10px;color:var(--text-muted);">Capteur IoT · GPS 4.0611°N</div>
+              <div class="hy-actions">
+                <span class="hy-action-btn" onclick="openModal('modal-poubelle')">✏️</span>
+                <span class="hy-action-btn">📍</span>
+                <span class="hy-action-btn del">🗑</span>
+              </div>
+            </div>
+            <div class="poubelle-card">
+              <div class="d-flex gap-2 align-items-center">
+                <div class="poubelle-icon-wrap">🗑</div>
+                <div>
+                  <div style="font-size:12px;font-weight:700;">POU-0047</div>
+                  <div style="font-size:10px;color:var(--text-muted);">Bassa · Ndokoti</div>
+                </div>
+                <span class="hy-badge badge-high ms-auto">71%</span>
+              </div>
+              <div class="fill-bar-wrap">
+                <div class="fill-label"><span>Remplissage</span><span>71%</span></div>
+                <div class="hy-progress"><div class="hy-progress-fill amber" style="width:71%"></div></div>
+              </div>
+              <div style="font-size:10px;color:var(--text-muted);">Capteur IoT · GPS 4.0398°N</div>
+              <div class="hy-actions">
+                <span class="hy-action-btn" onclick="openModal('modal-poubelle')">✏️</span>
+                <span class="hy-action-btn">📍</span>
+                <span class="hy-action-btn del">🗑</span>
+              </div>
+            </div>
+            <div class="poubelle-card">
+              <div class="d-flex gap-2 align-items-center">
+                <div class="poubelle-icon-wrap">🗑</div>
+                <div>
+                  <div style="font-size:12px;font-weight:700;">POU-0108</div>
+                  <div style="font-size:10px;color:var(--text-muted);">Deido · Rue Mboppi</div>
+                </div>
+                <span class="hy-badge badge-low ms-auto">22%</span>
+              </div>
+              <div class="fill-bar-wrap">
+                <div class="fill-label"><span>Remplissage</span><span>22%</span></div>
+                <div class="hy-progress"><div class="hy-progress-fill" style="width:22%"></div></div>
+              </div>
+              <div style="font-size:10px;color:var(--text-muted);">Capteur IoT · GPS 4.0712°N</div>
+              <div class="hy-actions">
+                <span class="hy-action-btn" onclick="openModal('modal-poubelle')">✏️</span>
+                <span class="hy-action-btn">📍</span>
+                <span class="hy-action-btn del">🗑</span>
+              </div>
+            </div>
+            <div class="poubelle-card" style="border-color:#e8a020;">
+              <div class="d-flex gap-2 align-items-center">
+                <div class="poubelle-icon-wrap" style="background:var(--amber-light);">🔧</div>
+                <div>
+                  <div style="font-size:12px;font-weight:700;">POU-0223</div>
+                  <div style="font-size:10px;color:var(--text-muted);">Bonanjo · Bvd Liberté</div>
+                </div>
+                <span class="hy-badge badge-progress ms-auto">Maint.</span>
+              </div>
+              <div class="fill-bar-wrap">
+                <div class="fill-label"><span>Hors service</span></div>
+                <div class="hy-progress"><div class="hy-progress-fill" style="width:0%"></div></div>
+              </div>
+              <div style="font-size:10px;color:var(--text-muted);">Remplacement capteur prévu</div>
+              <div class="hy-actions">
+                <span class="hy-action-btn" onclick="openModal('modal-poubelle')">✏️</span>
+                <span class="hy-action-btn">📍</span>
+                <span class="hy-action-btn del">🗑</span>
+              </div>
+            </div>
+            <div class="poubelle-card">
+              <div class="d-flex gap-2 align-items-center">
+                <div class="poubelle-icon-wrap">🗑</div>
+                <div>
+                  <div style="font-size:12px;font-weight:700;">POU-0354</div>
+                  <div style="font-size:10px;color:var(--text-muted);">Makepe · Cité Palmiers</div>
+                </div>
+                <span class="hy-badge badge-low ms-auto">8%</span>
+              </div>
+              <div class="fill-bar-wrap">
+                <div class="fill-label"><span>Remplissage</span><span>8%</span></div>
+                <div class="hy-progress"><div class="hy-progress-fill" style="width:8%"></div></div>
+              </div>
+              <div style="font-size:10px;color:var(--text-muted);">Capteur IoT · GPS 4.0921°N</div>
+              <div class="hy-actions">
+                <span class="hy-action-btn" onclick="openModal('modal-poubelle')">✏️</span>
+                <span class="hy-action-btn">📍</span>
+                <span class="hy-action-btn del">🗑</span>
+              </div>
+            </div>
+            <div class="poubelle-card">
+              <div class="d-flex gap-2 align-items-center">
+                <div class="poubelle-icon-wrap">🗑</div>
+                <div>
+                  <div style="font-size:12px;font-weight:700;">POU-0489</div>
+                  <div style="font-size:10px;color:var(--text-muted);">Logbaba · Quartier Jouvence</div>
+                </div>
+                <span class="hy-badge badge-critical ms-auto">88%</span>
+              </div>
+              <div class="fill-bar-wrap">
+                <div class="fill-label"><span>Remplissage</span><span>88%</span></div>
+                <div class="hy-progress"><div class="hy-progress-fill red" style="width:88%"></div></div>
+              </div>
+              <div style="font-size:10px;color:var(--text-muted);">Capteur IoT · GPS 4.0444°N</div>
+              <div class="hy-actions">
+                <span class="hy-action-btn" onclick="openModal('modal-poubelle')">✏️</span>
+                <span class="hy-action-btn">📍</span>
+                <span class="hy-action-btn del">🗑</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIST VIEW (hidden by default) -->
+        <div id="view-list" style="display:none;">
+          <div class="hy-table-wrap">
+            <table class="hy-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Adresse</th>
+                  <th>Quartier</th>
+                  <th>Ville</th>
+                  <th>Remplissage</th>
+                  <th>Capteur</th>
+                  <th>Dernier passage</th>
+                  <th>Statut</th>
+                  <th style="width:90px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>POU-0012</strong></td>
+                  <td>Marché Sandaga</td>
+                  <td>Akwa</td>
+                  <td>Douala</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <div class="hy-progress" style="width:80px;"><div class="hy-progress-fill red" style="width:93%"></div></div>
+                      <span style="font-size:11px;font-weight:600;color:var(--red-dark);">93%</span>
+                    </div>
+                  </td>
+                  <td><span class="hy-badge badge-active">IoT actif</span></td>
+                  <td style="font-size:11px;">Hier 07h30</td>
+                  <td><span class="hy-badge badge-critical">Pleine</span></td>
+                  <td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-poubelle')">✏️</span><span class="hy-action-btn">📍</span><span class="hy-action-btn del">🗑</span></div></td>
+                </tr>
+                <tr>
+                  <td><strong>POU-0047</strong></td>
+                  <td>Marché Ndokoti</td>
+                  <td>Bassa</td>
+                  <td>Douala</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <div class="hy-progress" style="width:80px;"><div class="hy-progress-fill amber" style="width:71%"></div></div>
+                      <span style="font-size:11px;font-weight:600;color:var(--amber-dark);">71%</span>
+                    </div>
+                  </td>
+                  <td><span class="hy-badge badge-active">IoT actif</span></td>
+                  <td style="font-size:11px;">Auj. 09h00</td>
+                  <td><span class="hy-badge badge-high">Semi-pleine</span></td>
+                  <td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-poubelle')">✏️</span><span class="hy-action-btn">📍</span><span class="hy-action-btn del">🗑</span></div></td>
+                </tr>
+                <tr>
+                  <td><strong>POU-0223</strong></td>
+                  <td>Bvd de la Liberté</td>
+                  <td>Bonanjo</td>
+                  <td>Douala</td>
+                  <td><span style="font-size:11px;color:var(--text-muted);">—</span></td>
+                  <td><span class="hy-badge badge-progress">En panne</span></td>
+                  <td style="font-size:11px;">08h15</td>
+                  <td><span class="hy-badge badge-progress">Maintenance</span></td>
+                  <td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-poubelle')">✏️</span><span class="hy-action-btn">📍</span><span class="hy-action-btn del">🗑</span></div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="hy-pagination">
+          <span>Affichage 1–6 sur 1 240 poubelles</span>
+          <div class="pages">
+            <div class="page-btn">‹</div>
+            <div class="page-btn active">1</div>
+            <div class="page-btn">2</div>
+            <div class="page-btn">…</div>
+            <div class="page-btn">207</div>
+            <div class="page-btn">›</div>
+          </div>
+        </div>
+      </div><!-- end panel -->
+    </div>
+
+<div class="hy-modal-backdrop" id="modal-poubelle" style="display:none;" onclick="closeModal(event,'modal-poubelle')">
+  <div class="hy-modal" onclick="event.stopPropagation()">
+    <div class="hy-modal-header">
+      <span class="hy-modal-title">🗑 Poubelle</span>
+      <button class="hy-modal-close" onclick="closeModal(null,'modal-poubelle')">✕</button>
+    </div>
+    <div class="hy-modal-body">
+      <div class="hy-form-row">
+        <div class="hy-form-group">
+          <label class="hy-label">Identifiant</label>
+          <input class="hy-input" type="text" placeholder="Ex: POU-0012">
+        </div>
+        <div class="hy-form-group">
+          <label class="hy-label">Type</label>
+          <select class="hy-select-full"><option>Standard</option><option>Grande capacité</option><option>Recyclage</option></select>
+        </div>
+      </div>
+      <div class="hy-form-row">
+        <div class="hy-form-group">
+          <label class="hy-label">Ville</label>
+          <select class="hy-select-full"><option>Douala</option><option>Yaoundé</option></select>
+        </div>
+        <div class="hy-form-group">
+          <label class="hy-label">Quartier</label>
+          <select class="hy-select-full"><option>Akwa</option><option>Bassa</option><option>Deido</option></select>
+        </div>
+      </div>
+      <div class="hy-form-group">
+        <label class="hy-label">Adresse précise</label>
+        <input class="hy-input" type="text" placeholder="Ex: Face au marché Sandaga, bloc A">
+      </div>
+      <div class="hy-form-row">
+        <div class="hy-form-group">
+          <label class="hy-label">Latitude GPS</label>
+          <input class="hy-input" type="text" placeholder="4.0611">
+        </div>
+        <div class="hy-form-group">
+          <label class="hy-label">Longitude GPS</label>
+          <input class="hy-input" type="text" placeholder="9.7072">
+        </div>
+      </div>
+      <div class="hy-form-row">
+        <div class="hy-form-group">
+          <label class="hy-label">Capteur IoT</label>
+          <select class="hy-select-full"><option>Actif</option><option>Inactif</option><option>En panne</option></select>
+        </div>
+        <div class="hy-form-group">
+          <label class="hy-label">Statut</label>
+          <select class="hy-select-full"><option>Opérationnelle</option><option>Maintenance</option><option>Hors service</option></select>
+        </div>
+      </div>
+    </div>
+    <div class="hy-modal-footer">
+      <button class="hy-btn hy-btn-ghost" onclick="closeModal(null,'modal-poubelle')">Annuler</button>
+      <button class="hy-btn hy-btn-primary">✔ Enregistrer</button>
+    </div>
+  </div>
+</div>

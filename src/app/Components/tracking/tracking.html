@@ -1,0 +1,192 @@
+
+<div class="page-header fade-up">
+<div class="page-title-wrap">
+    <div class="page-title">🗺 Tracking Terrain <span class="live-pulse" style="margin-left:10px;">LIVE</span></div>
+    <div class="page-subtitle">Positions en temps réel · Mis à jour il y a 12s · 7 camions actifs</div>
+</div>
+<div class="page-actions">
+    <select class="filter-select">
+    <option>🌍 Toutes villes</option>
+    <option>Douala</option>
+    <option>Yaoundé</option>
+    <option>Maroua</option>
+    </select>
+    <button class="btn btn-outline">📥 Exporter trajectoires</button>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalAddTruck">+ Ajouter camion</button>
+</div>
+</div>
+
+<!-- KPI -->
+<div class="kpi-row kpi-row-4 fade-up" style="margin-bottom:14px;">
+<div class="kpi-card">
+    <div class="kpi-label">Camions actifs</div>
+    <div class="kpi-value">7</div>
+    <div class="kpi-trend up">Sur 14 total</div>
+    <div class="kpi-bar"><div class="kpi-bar-fill" style="width:50%"></div></div>
+</div>
+<div class="kpi-card">
+    <div class="kpi-label">Km parcourus</div>
+    <div class="kpi-value">142</div>
+    <div class="kpi-trend up">↑ Aujourd'hui</div>
+    <div class="kpi-bar"><div class="kpi-bar-fill" style="width:65%"></div></div>
+</div>
+<div class="kpi-card orange">
+    <div class="kpi-label">Alertes zone</div>
+    <div class="kpi-value">3</div>
+    <div class="kpi-trend down">Zones critiques</div>
+    <div class="kpi-bar"><div class="kpi-bar-fill" style="width:20%"></div></div>
+</div>
+<div class="kpi-card">
+    <div class="kpi-label">Tonnage collecté</div>
+    <div class="kpi-value">8.4t</div>
+    <div class="kpi-trend up">↑ Ce matin</div>
+    <div class="kpi-bar"><div class="kpi-bar-fill" style="width:70%"></div></div>
+</div>
+</div>
+
+<!-- TRACKING MAIN LAYOUT -->
+<div class="tracking-layout fade-up">
+<!-- MAP -->
+<div class="tracking-map-panel">
+    <div class="panel-header">
+    <span class="panel-title">🗺 Carte temps réel — Douala</span>
+    <div class="flex-row">
+        <select class="filter-select" style="font-size:10px;padding:4px 22px 4px 8px;">
+        <option>Tous les types</option>
+        <option>Camions actifs</option>
+        <option>Alertes</option>
+        </select>
+    </div>
+    </div>
+    <div class="tracking-map-area">
+    <!-- Grid -->
+    <div style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:repeat(9,1fr);opacity:.2;">
+        <script>for(let i=0;i<108;i++)document.write('<div style="border:.5px solid #2d8a48;"></div>')</script>
+    </div>
+
+    <!-- Zones labels -->
+    <div class="map-label" style="top:15%;left:18%;">Akwa</div>
+    <div class="map-label" style="top:55%;left:52%;">Bassa</div>
+    <div class="map-label" style="top:25%;left:42%;">Deido</div>
+    <div class="map-label" style="top:65%;left:20%;">Bonanjo</div>
+    <div class="map-label" style="top:35%;left:68%;">Makepe</div>
+    <div class="map-label" style="top:75%;left:58%;">Logbaba</div>
+
+    <!-- Alert hotspots -->
+    <div class="map-dot md-critical" style="top:20%;left:20%;" title="Alerte critique — Akwa"><div class="map-dot-inner"></div></div>
+    <div class="map-dot md-critical" style="top:60%;left:55%;" title="Alerte critique — Bassa"><div class="map-dot-inner"></div></div>
+    <div class="map-dot md-high" style="top:30%;left:45%;" title="Alerte haute — Deido"><div class="map-dot-inner"></div></div>
+
+    <!-- Truck markers -->
+    <div class="map-truck-marker" style="top:28%;left:15%;" data-bs-toggle="modal" data-bs-target="#modalViewTruck" onclick="viewTruck('02')">🚛</div>
+    <div class="map-truck-label" style="top:33%;left:15%;">C-02</div>
+
+    <div class="map-truck-marker" style="top:42%;left:38%;" data-bs-toggle="modal" data-bs-target="#modalViewTruck" onclick="viewTruck('09')">🚛</div>
+    <div class="map-truck-label" style="top:47%;left:38%;">C-09</div>
+
+    <div class="map-truck-marker" style="top:18%;left:60%;" data-bs-toggle="modal" data-bs-target="#modalViewTruck" onclick="viewTruck('05')">🚛</div>
+    <div class="map-truck-label" style="top:23%;left:60%;">C-05</div>
+
+    <div class="map-truck-marker" style="top:70%;left:32%;" data-bs-toggle="modal" data-bs-target="#modalViewTruck" onclick="viewTruck('11')">🚛</div>
+    <div class="map-truck-label" style="top:75%;left:32%;">C-11</div>
+
+    <div class="map-truck-marker" style="top:55%;left:72%;" data-bs-toggle="modal" data-bs-target="#modalViewTruck" onclick="viewTruck('06')">🚛</div>
+    <div class="map-truck-label" style="top:60%;left:72%;">C-06</div>
+
+    <div class="map-title-badge">Douala • GPS Live</div>
+    </div>
+    <div class="map-legend">
+    <div class="map-legend-item"><span style="font-size:12px;">🚛</span> Camion actif</div>
+    <div class="map-legend-item"><div class="map-legend-dot" style="background:var(--red)"></div>Alerte critique</div>
+    <div class="map-legend-item"><div class="map-legend-dot" style="background:var(--orange)"></div>Alerte haute</div>
+    </div>
+    <div class="stat-row">
+    <div class="stat-item"><div class="stat-value">7</div><div class="stat-label">Actifs</div></div>
+    <div class="stat-item"><div class="stat-value">142km</div><div class="stat-label">Parcourus</div></div>
+    <div class="stat-item"><div class="stat-value">8.4t</div><div class="stat-label">Collecté</div></div>
+    <div class="stat-item"><div class="stat-value">28km/h</div><div class="stat-label">Vitesse moy.</div></div>
+    </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="tracking-sidebar">
+    <!-- Active trucks -->
+    <div class="truck-panel">
+    <div class="panel-header">
+        <span class="panel-title">🚛 Flotte — 7 actifs</span>
+        <span class="live-pulse">LIVE</span>
+    </div>
+    <div class="truck-card active" data-bs-toggle="modal" data-bs-target="#modalViewTruck" onclick="viewTruck('02')">
+        <div class="truck-icon">🚛</div>
+        <div class="truck-info">
+        <div class="truck-num">Camion #02</div>
+        <div class="truck-agent">Oumar S. · Bonanjo</div>
+        </div>
+        <div style="text-align:right;">
+        <div class="truck-speed-badge">28 km/h</div>
+        <div style="font-size:9px;color:var(--green-700);margin-top:3px;">En route</div>
+        </div>
+    </div>
+    <div class="truck-card" data-bs-toggle="modal" data-bs-target="#modalViewTruck" onclick="viewTruck('09')">
+        <div class="truck-icon">🚛</div>
+        <div class="truck-info">
+        <div class="truck-num">Camion #09</div>
+        <div class="truck-agent">Amara K. · Deido</div>
+        </div>
+        <div style="text-align:right;">
+        <div class="truck-speed-badge" style="background:var(--orange-bg);color:var(--orange-txt);">0 km/h</div>
+        <div style="font-size:9px;color:var(--orange-txt);margin-top:3px;">Chargement</div>
+        </div>
+    </div>
+    <div class="truck-card" data-bs-toggle="modal" data-bs-target="#modalViewTruck" onclick="viewTruck('05')">
+        <div class="truck-icon">🚛</div>
+        <div class="truck-info">
+        <div class="truck-num">Camion #05</div>
+        <div class="truck-agent">Fanta M. · Makepe</div>
+        </div>
+        <div style="text-align:right;">
+        <div class="truck-speed-badge">14 km/h</div>
+        <div style="font-size:9px;color:var(--green-700);margin-top:3px;">En route</div>
+        </div>
+    </div>
+    <div class="truck-card" data-bs-toggle="modal" data-bs-target="#modalViewTruck" onclick="viewTruck('11')">
+        <div class="truck-icon">🚛</div>
+        <div class="truck-info">
+        <div class="truck-num">Camion #11</div>
+        <div class="truck-agent">Seydou I. · Logbaba</div>
+        </div>
+        <div style="text-align:right;">
+        <div class="truck-speed-badge">21 km/h</div>
+        <div style="font-size:9px;color:var(--green-700);margin-top:3px;">En route</div>
+        </div>
+    </div>
+    <div class="truck-card" data-bs-toggle="modal" data-bs-target="#modalViewTruck" onclick="viewTruck('06')">
+        <div class="truck-icon">🚛</div>
+        <div class="truck-info">
+        <div class="truck-num">Camion #06</div>
+        <div class="truck-agent">Mariama T. · Bonapriso</div>
+        </div>
+        <div style="text-align:right;">
+        <div class="truck-speed-badge">33 km/h</div>
+        <div style="font-size:9px;color:var(--green-700);margin-top:3px;">En route</div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Inactive trucks -->
+    <div class="truck-panel">
+    <div class="panel-header"><span class="panel-title">⏸ En attente</span></div>
+    <div class="truck-card">
+        <div class="truck-icon" style="background:#f1f1f1;color:#888;">🚛</div>
+        <div class="truck-info"><div class="truck-num" style="color:#888;">Camion #01</div><div class="truck-agent">Moussa D. · Dépôt</div></div>
+        <span class="badge badge-gray">Inactif</span>
+    </div>
+    <div class="truck-card">
+        <div class="truck-icon" style="background:#f1f1f1;color:#888;">🚛</div>
+        <div class="truck-info"><div class="truck-num" style="color:#888;">Camion #04</div><div class="truck-agent">Koné A. · Maintenance</div></div>
+        <span class="badge badge-orange">Maintenance</span>
+    </div>
+    </div>
+</div>
+</div>
+    

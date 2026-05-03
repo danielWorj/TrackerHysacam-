@@ -1,0 +1,73 @@
+<div class="tab-pane fade" id="tab-agents">
+      <div class="hy-panel">
+        <div class="hy-panel-header">
+          <span class="hy-panel-title">Agents terrain</span>
+          <button class="hy-btn hy-btn-primary" onclick="openModal('modal-agent')">＋ Ajouter agent</button>
+        </div>
+        <div class="hy-toolbar">
+          <div class="hy-search"><span class="search-icon">🔍</span><input type="text" placeholder="Nom, matricule…"></div>
+          <select class="hy-select"><option>Toutes zones</option><option>Akwa</option><option>Bassa</option></select>
+        </div>
+        <div class="hy-table-wrap">
+          <table class="hy-table">
+            <thead>
+              <tr><th>Matricule</th><th>Nom</th><th>Zone</th><th>Camion affecté</th><th>Passages mois</th><th>Statut</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>AG-001</strong></td><td>Ibrahim Diallo</td><td>Akwa</td><td>CAM-004</td><td>42</td><td><span class="hy-badge badge-active">En service</span></td><td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-agent')">✏️</span><span class="hy-action-btn del">🗑</span></div></td></tr>
+              <tr><td><strong>AG-002</strong></td><td>Marie Nkeng</td><td>Bonanjo</td><td>CAM-007</td><td>38</td><td><span class="hy-badge badge-active">En service</span></td><td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-agent')">✏️</span><span class="hy-action-btn del">🗑</span></div></td></tr>
+              <tr><td><strong>AG-003</strong></td><td>Pierre Kamga</td><td>Bassa</td><td>CAM-012</td><td>35</td><td><span class="hy-badge badge-active">En service</span></td><td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-agent')">✏️</span><span class="hy-action-btn del">🗑</span></div></td></tr>
+              <tr><td><strong>AG-004</strong></td><td>Jean Atangana</td><td>Makepe</td><td>CAM-001</td><td>12</td><td><span class="hy-badge badge-progress">En retard</span></td><td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-agent')">✏️</span><span class="hy-action-btn del">🗑</span></div></td></tr>
+              <tr><td><strong>AG-005</strong></td><td>Sylvie Tabi</td><td>Deido</td><td>CAM-003</td><td>40</td><td><span class="hy-badge badge-active">En service</span></td><td><div class="hy-actions"><span class="hy-action-btn" onclick="openModal('modal-agent')">✏️</span><span class="hy-action-btn del">🗑</span></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="hy-pagination"><span>5 agents affichés</span></div>
+      </div>
+    </div>
+
+
+    <div class="hy-modal-backdrop" id="modal-agent" style="display:none;" onclick="closeModal(event,'modal-agent')">
+  <div class="hy-modal" onclick="event.stopPropagation()" style="max-width:480px;">
+    <div class="hy-modal-header">
+      <span class="hy-modal-title">👷 Agent terrain</span>
+      <button class="hy-modal-close" onclick="closeModal(null,'modal-agent')">✕</button>
+    </div>
+    <div class="hy-modal-body">
+      <div class="hy-form-row">
+        <div class="hy-form-group">
+          <label class="hy-label">Prénom</label>
+          <input class="hy-input" type="text" placeholder="Prénom">
+        </div>
+        <div class="hy-form-group">
+          <label class="hy-label">Nom</label>
+          <input class="hy-input" type="text" placeholder="Nom de famille">
+        </div>
+      </div>
+      <div class="hy-form-row">
+        <div class="hy-form-group">
+          <label class="hy-label">Matricule</label>
+          <input class="hy-input" type="text" placeholder="Ex: AG-006">
+        </div>
+        <div class="hy-form-group">
+          <label class="hy-label">Zone principale</label>
+          <select class="hy-select-full"><option>Akwa</option><option>Bassa</option><option>Deido</option></select>
+        </div>
+      </div>
+      <div class="hy-form-row">
+        <div class="hy-form-group">
+          <label class="hy-label">Téléphone</label>
+          <input class="hy-input" type="tel" placeholder="+237 6XX XXX XXX">
+        </div>
+        <div class="hy-form-group">
+          <label class="hy-label">Camion affecté</label>
+          <select class="hy-select-full"><option>CAM-004</option><option>CAM-007</option><option>Non assigné</option></select>
+        </div>
+      </div>
+    </div>
+    <div class="hy-modal-footer">
+      <button class="hy-btn hy-btn-ghost" onclick="closeModal(null,'modal-agent')">Annuler</button>
+      <button class="hy-btn hy-btn-primary">✔ Enregistrer</button>
+    </div>
+  </div>
+</div>
